@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Land Investment Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:   #F5F0E8;
+    --sand:    #E8DEC8;
+    --earth:   #8B6914;
+    --forest:  #1E4D2B;
+    --forest2: #2E6B3E;
+    --bark:    #4A3214;
+    --text:    #1C1C1A;
+    --muted:   #5A5448;
+    --accent:  #C8860A;
+    --light-g: #EAF2EC;
+    --white:   #FDFCF8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--forest);
+    color: var(--white);
+    padding: 80px 24px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, #2E6B3E55 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 100%, #1A3D2255 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 40px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    color: #A8D8B4;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 span { color: #7CC894; }
+  .hero-sub {
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: rgba(255,255,255,0.72);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 12px 22px;
+    text-align: center;
+  }
+  .stat-chip .n { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; color: #7CC894; }
+  .stat-chip .l { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 80px 24px; }
+  .container { max-width: 820px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--forest2);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 580px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  /* ─── IDEA SECTION ─── */
+  #idea { background: var(--white); }
+  .idea-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .idea-card {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .idea-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .idea-icon {
+    width: 44px; height: 44px;
+    background: var(--light-g);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+  .idea-card h3 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .idea-card p { font-size: 13px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* ─── STEPS ─── */
+  #steps { background: var(--cream); }
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--sand);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s forwards;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-item:nth-child(1) { animation-delay: 0.05s; }
+  .step-item:nth-child(2) { animation-delay: 0.15s; }
+  .step-item:nth-child(3) { animation-delay: 0.25s; }
+  .step-item:nth-child(4) { animation-delay: 0.35s; }
+  .step-item:nth-child(5) { animation-delay: 0.45s; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+  .step-num-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--forest);
+    color: #7CC894;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 40px;
+    background: var(--sand);
+    margin-top: 8px;
+  }
+  .step-item:last-child .step-line { display: none; }
+  .step-body h3 { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 6px; padding-top: 8px; }
+  .step-body p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+  .step-tag {
+    display: inline-block;
+    background: var(--light-g);
+    color: var(--forest2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 8px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── RULES ─── */
+  #rules { background: var(--forest); color: var(--white); }
+  #rules .section-label { color: #7CC894; }
+  #rules .section-title { color: var(--white); }
+  #rules .section-desc { color: rgba(255,255,255,0.65); }
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .rule-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .rule-check {
+    width: 28px; height: 28px;
+    background: rgba(124,200,148,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rule-check svg { width: 14px; height: 14px; stroke: #7CC894; }
+  .rule-card p { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.65; font-weight: 300; }
+
+  /* ─── CALCULATOR ─── */
+  #calc { background: var(--white); }
+  .calc-wrap {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 28px;
+  }
+  .calc-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--bark); margin-bottom: 28px; }
+  .slider-group { margin-bottom: 28px; }
+  .slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .slider-lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .slider-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--forest); }
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 10px;
+    background: var(--sand);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--forest);
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    cursor: pointer;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--forest);
+    border: 3px solid var(--white);
+    cursor: pointer;
+  }
+  .members-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .mb {
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1.5px solid var(--sand);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mb:hover { border-color: var(--forest2); color: var(--forest2); }
+  .mb.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+  .divider { height: 1px; background: var(--sand); margin: 28px 0; }
+
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .res-card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: transform 0.15s;
+  }
+  .res-card.highlight { background: var(--forest); border-color: var(--forest); }
+  .res-card .res-label { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .res-card.highlight .res-label { color: rgba(255,255,255,0.65); }
+  .res-card .res-val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--bark); }
+  .res-card.highlight .res-val { color: #7CC894; }
+  .res-card .res-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .res-card.highlight .res-sub { color: rgba(255,255,255,0.5); }
+
+  .breakdown {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .bk-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--sand);
+  }
+  .bk-row:last-child { border-bottom: none; }
+  .bk-row .bk-l { color: var(--muted); font-weight: 300; }
+  .bk-row .bk-r { font-weight: 500; color: var(--text); }
+  .bk-row.total { background: var(--light-g); }
+  .bk-row.total .bk-l { color: var(--forest2); font-weight: 500; }
+  .bk-row.total .bk-r { color: var(--forest); font-weight: 600; font-size: 15px; }
+
+  /* ─── CTA ─── */
+  #cta { background: var(--cream); text-align: center; padding: 64px 24px; }
+  #cta .section-title { color: var(--bark); }
+  #cta p { font-size: 15px; color: var(--muted); max-width: 480px; margin: 0 auto 32px; font-weight: 300; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--forest); color: #fff; }
+  .btn-primary:hover { background: var(--forest2); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--sand); color: var(--muted); }
+  .btn-outline:hover { border-color: var(--forest2); color: var(--forest2); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .hero { padding: 60px 20px 80px; }
+    section { padding: 60px 20px; }
+    .calc-wrap { padding: 24px 20px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🌱 Group Investment Proposal</div>
+  <h1>Let's buy <span>land</span><br/>together &amp; grow wealth</h1>
+  <p class="hero-sub">A simple, transparent plan for our group of friends to pool money, invest in land, and share the profit — no middlemen, no complications.</p>
+  <div class="hero-stats">
+    <div class="stat-chip"><div class="n">5–10</div><div class="l">Members</div></div>
+    <div class="stat-chip"><div class="n">3–7 yrs</div><div class="l">Hold period</div></div>
+    <div class="stat-chip"><div class="n">Equal</div><div class="l">Profit share</div></div>
+    <div class="stat-chip"><div class="n">100%</div><div class="l">Transparent</div></div>
+  </div>
+</div>
+
+<!-- IDEA -->
+<section id="idea">
+  <div class="container">
+    <div class="section-label">The Idea</div>
+    <h2 class="section-title">Why land? Why together?</h2>
+    <p class="section-desc">Land in growing areas is one of the safest long-term investments in India — prices rarely fall and consistently beat inflation. Doing it as a group makes it affordable for everyone and spreads the risk.</p>
+    <div class="idea-cards">
+      <div class="idea-card">
+        <div class="idea-icon">🏞️</div>
+        <h3>Land appreciates reliably</h3>
+        <p>Plots near highways, towns, and developing zones have historically given 50–150% returns over 5–7 years in India.</p>
+      </div>
+      <div class="idea-card">
+        <div class="idea-icon">💰</div>
+        <h3>Affordable for everyone</h3>
+        <p>Pooling money means each person invests a smaller amount, yet gets access to a much larger, high-quality plot.</p>
+      </div>
+      <div class="idea-card">
+        <div class="idea-icon">🤝</div>
+        <h3>Strength in numbers</h3>
+        <p>Group decisions prevent emotional selling. We agree on a target price together and hold until it's met.</p>
+      </div>
+      <div class="idea-card">
+        <div class="idea-icon">⚖️</div>
+        <h3>Fair and legal</h3>
+        <p>All members are registered co-owners. A signed agreement protects everyone's share — fully above board.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Five simple steps</h2>
+    <p class="section-desc">From the first conversation to splitting profit — here's exactly how this will work.</p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <h3>Form the group &amp; agree on rules</h3>
+          <p>5–10 trusted friends or family members join in. We agree on: contribution amount, hold period, decision voting (majority), and what happens if someone wants to exit early. Everything is written down and signed.</p>
+          <span class="step-tag">📋 Written agreement</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <h3>Collect contributions</h3>
+          <p>Each person transfers their share to a joint bank account or a registered firm. One treasurer manages it, with all transactions visible to the group. Every rupee is accounted for.</p>
+          <span class="step-tag">🏦 Shared account</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <h3>Research &amp; buy the plot</h3>
+          <p>We shortlist 2–3 plots near developing areas (highways, city outskirts, industrial zones). Verify legal titles, confirm no encumbrances, and hire a local property lawyer before finalising. Land is registered in all members' names.</p>
+          <span class="step-tag">🔎 Due diligence first</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <h3>Hold, monitor &amp; stay patient</h3>
+          <p>We hold for 3–7 years and track local development news (roads, projects, zones). We set a target sell price in writing at the start — no panic selling, no emotional decisions. Annual group meetings to review progress.</p>
+          <span class="step-tag">⏳ Patience = profit</span>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num-wrap"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <h3>Sell &amp; share the profit equally</h3>
+          <p>Once we hit the target price, we sell. After deducting all expenses (legal, registration, taxes), the remaining profit is divided equally among all members. Simple, transparent, fair.</p>
+          <span class="step-tag">🎉 Everyone wins equally</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="container">
+    <div class="section-label">Ground Rules</div>
+    <h2 class="section-title">Agreed upfront, protected always</h2>
+    <p class="section-desc">These rules exist to protect every member's investment and keep our friendship intact. Everyone agrees to these before any money moves.</p>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-check"><svg viewBox="0 0 14 14" fill="none" stroke-width="2"><polyline points="2,7 5.5,10.5 12,3"/></svg></div>
+        <p>Everything in a written, signed agreement — contribution, hold period, exit rules, and voting process.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-check"><svg viewBox="0 0 14 14" fill="none" stroke-width="2"><polyline points="2,7 5.5,10.5 12,3"/></svg></div>
+        <p>Majority vote required to sell — no single person can force an early or late exit.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-check"><svg viewBox="0 0 14 14" fill="none" stroke-width="2"><polyline points="2,7 5.5,10.5 12,3"/></svg></div>
+        <p>If a member needs to exit early, existing members get first right to buy out their share at a fair price.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-check"><svg viewBox="0 0 14 14" fill="none" stroke-width="2"><polyline points="2,7 5.5,10.5 12,3"/></svg></div>
+        <p>Land is registered in all members' names or under a proper partnership firm — everyone is a legal owner.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-check"><svg viewBox="0 0 14 14" fill="none" stroke-width="2"><polyline points="2,7 5.5,10.5 12,3"/></svg></div>
+        <p>Annual group meeting to review the investment — full transparency on current market value and status.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rule-check"><svg viewBox="0 0 14 14" fill="none" stroke-width="2"><polyline points="2,7 5.5,10.5 12,3"/></svg></div>
+        <p>A property lawyer verifies all documents before purchase. No shortcuts on legal checks, ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="container">
+    <div class="section-label">Profit Estimator</div>
+    <h2 class="section-title">Play with the numbers</h2>
+    <p class="section-desc">Adjust the sliders below to see how much each person could make based on your group's contribution and how much the land appreciates.</p>
+
+    <div class="calc-wrap">
+      <div class="calc-title">📊 Configure your investment</div>
+
+      <!-- Members -->
+      <div class="slider-group">
+        <div class="slider-top">
+          <span class="slider-lbl">Number of members</span>
+          <span class="slider-val" id="disp-members">6 members</span>
+        </div>
+        <div class="members-btns">
+          <button class="mb" onclick="setMembers(5)">5</button>
+          <button class="mb active" onclick="setMembers(6)">6</button>
+          <button class="mb" onclick="setMembers(7)">7</button>
+          <button class="mb" onclick="setMembers(8)">8</button>
+          <button class="mb" onclick="setMembers(9)">9</button>
+          <button class="mb" onclick="setMembers(10)">10</button>
+        </div>
+      </div>
+
+      <!-- Each contribution -->
+      <div class="slider-group">
+        <div class="slider-top">
+          <span class="slider-lbl">Each person contributes</span>
+          <span class="slider-val" id="disp-contrib">₹1,00,000</span>
+        </div>
+        <input type="range" id="sl-contrib" min="10000" max="1000000" step="10000" value="100000" oninput="calc()" />
+        <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--muted)">
+          <span>₹10K</span><span>₹5L</span><span>₹10L</span>
+        </div>
+      </div>
+
+      <!-- Land appreciation -->
+      <div class="slider-group">
+        <div class="slider-top">
+          <span class="slider-lbl">Land price grows by</span>
+          <span class="slider-val" id="disp-growth">80%</span>
+        </div>
+        <input type="range" id="sl-growth" min="20" max="250" step="5" value="80" oninput="calc()" />
+        <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--muted)">
+          <span>20% (slow)</span><span>100% (good)</span><span>250% (boom)</span>
+        </div>
+      </div>
+
+      <!-- Hold period -->
+      <div class="slider-group">
+        <div class="slider-top">
+          <span class="slider-lbl">Hold period</span>
+          <span class="slider-val" id="disp-years">5 years</span>
+        </div>
+        <input type="range" id="sl-years" min="2" max="10" step="1" value="5" oninput="calc()" />
+        <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--muted)">
+          <span>2 yrs</span><span>5 yrs</span><span>10 yrs</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="results-grid">
+        <div class="res-card">
+          <div class="res-label">Total pool</div>
+          <div class="res-val" id="r-pool">₹6L</div>
+          <div class="res-sub">combined investment</div>
+        </div>
+        <div class="res-card">
+          <div class="res-label">Land sale value</div>
+          <div class="res-val" id="r-sale">₹10.8L</div>
+          <div class="res-sub">after appreciation</div>
+        </div>
+        <div class="res-card highlight">
+          <div class="res-label">Each person gets</div>
+          <div class="res-val" id="r-each">₹1.66L</div>
+          <div class="res-sub" id="r-gain">+₹66K profit</div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="bk-row"><span class="bk-l">Total money pooled</span><span class="bk-r" id="b-pool">₹6,00,000</span></div>
+        <div class="bk-row"><span class="bk-l">Sale value after appreciation</span><span class="bk-r" id="b-sale">₹10,80,000</span></div>
+        <div class="bk-row"><span class="bk-l">Est. expenses — legal, registration, taxes (~8%)</span><span class="bk-r" id="b-exp">−₹86,400</span></div>
+        <div class="bk-row"><span class="bk-l">Net profit shared among members</span><span class="bk-r" id="b-profit">₹3,93,600</span></div>
+        <div class="bk-row total"><span class="bk-l">💸 Each person's final payout</span><span class="bk-r" id="b-each">₹1,65,600</span></div>
+      </div>
+
+      <p style="font-size:12px;color:var(--muted);margin-top:16px;text-align:center;font-weight:300;">
+        * These are estimates only. Actual returns depend on location, market conditions, and legal costs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <h2 class="section-title">Ready to invest in our future?</h2>
+    <p>If this sounds like something you're interested in, let's have a proper meeting to finalise the details — contribution amount, location research, and next steps.</p>
+    <div class="cta-btns">
+      <a class="btn btn-primary" href="https://wa.me/?text=Hey!%20I%20have%20an%20idea%20for%20a%20group%20land%20investment%20-%20check%20this%20plan%20out!" target="_blank">📲 Share on WhatsApp</a>
+      <a class="btn btn-outline" href="#calc">🔢 Try the calculator</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>This is a personal investment proposal between friends. Always consult a legal and financial advisor before making investments.</p>
+</footer>
+
+<script>
+  let members = 6;
+
+  function setMembers(n) {
+    members = n;
+    document.querySelectorAll('.mb').forEach(b => {
+      b.classList.toggle('active', parseInt(b.textContent) === n);
+    });
+    calc();
+  }
+
+  function fmtShort(n) {
+    if (n >= 10000000) return '₹' + (n/10000000).toFixed(1).replace(/\.0$/,'') + 'Cr';
+    if (n >= 100000)   return '₹' + (n/100000).toFixed(1).replace(/\.0$/,'') + 'L';
+    if (n >= 1000)     return '₹' + (n/1000).toFixed(1).replace(/\.0$/,'') + 'K';
+    return '₹' + Math.round(n);
+  }
+
+  function fmtLong(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function calc() {
+    const contrib = parseInt(document.getElementById('sl-contrib').value);
+    const growth  = parseInt(document.getElementById('sl-growth').value);
+    const years   = parseInt(document.getElementById('sl-years').value);
+
+    document.getElementById('disp-members').textContent = members + ' members';
+    document.getElementById('disp-contrib').textContent = fmtLong(contrib);
+    document.getElementById('disp-growth').textContent  = growth + '%';
+    document.getElementById('disp-years').textContent   = years + (years === 1 ? ' year' : ' years');
+
+    const pool   = members * contrib;
+    const sale   = pool * (1 + growth / 100);
+    const exp    = sale * 0.08;
+    const net    = sale - exp;
+    const each   = net / members;
+    const gain   = each - contrib;
+
+    document.getElementById('r-pool').textContent  = fmtShort(pool);
+    document.getElementById('r-sale').textContent  = fmtShort(sale);
+    document.getElementById('r-each').textContent  = fmtShort(each);
+    document.getElementById('r-gain').textContent  = (gain >= 0 ? '+' : '') + fmtShort(gain) + ' profit';
+
+    document.getElementById('b-pool').textContent   = fmtLong(pool);
+    document.getElementById('b-sale').textContent   = fmtLong(sale);
+    document.getElementById('b-exp').textContent    = '−' + fmtLong(exp);
+    document.getElementById('b-profit').textContent = fmtLong(net);
+    document.getElementById('b-each').textContent   = fmtLong(each);
+  }
+
+  calc();
+</script>
+</body>
+</html>
